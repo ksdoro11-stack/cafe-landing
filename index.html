@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>카페 온기 | 따뜻한 한 잔의 쉼표</title>
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --latte: #e8dccb;
+      --brown: #6b4a34;
+      --dark: #2e211a;
+      --accent: #c8803e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* 상단 메뉴 */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6vw;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--latte);
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--brown); }
+    nav a { margin-left: 28px; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+
+    /* 메인 배너 */
+    .hero {
+      min-height: 82vh;
+      display: grid; place-items: center; text-align: center;
+      padding: 80px 6vw;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(200,128,62,0.25), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(107,74,52,0.25), transparent 50%),
+        var(--latte);
+    }
+    .hero .cup { font-size: 4rem; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.25; margin: 12px 0 18px; }
+    .hero p { font-size: 1.15rem; color: var(--brown); margin-bottom: 36px; }
+    .btn {
+      display: inline-block; padding: 14px 34px; border-radius: 999px;
+      background: var(--brown); color: #fff; font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+    section { padding: 90px 6vw; }
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-title h2 { font-size: 2rem; }
+    .section-title span { color: var(--accent); font-weight: 700; letter-spacing: .1em; }
+
+    /* 소개 */
+    .about { max-width: 760px; margin: 0 auto; text-align: center; font-size: 1.1rem; }
+
+    /* 메뉴 */
+    .menu { background: #fff; }
+    .menu-grid {
+      display: grid; gap: 24px; max-width: 1000px; margin: 0 auto;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .card {
+      background: var(--cream); border: 1px solid var(--latte); border-radius: 18px;
+      padding: 30px 24px; text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(46,33,26,.12); }
+    .card .icon { font-size: 2.6rem; }
+    .card h3 { margin: 10px 0 6px; }
+    .card p { color: #7a675a; font-size: .95rem; }
+    .card .price { display: block; margin-top: 14px; font-weight: 800; color: var(--brown); }
+
+    /* 방문 안내 */
+    .visit-grid {
+      display: grid; gap: 24px; max-width: 900px; margin: 0 auto;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .info { background: #fff; border-radius: 18px; padding: 28px; border-left: 5px solid var(--accent); }
+    .info h3 { margin-bottom: 8px; color: var(--brown); }
+
+    footer { background: var(--dark); color: var(--latte); text-align: center; padding: 36px 6vw; font-size: .9rem; }
+
+    @media (max-width: 600px) {
+      nav a { margin-left: 16px; font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">☕ 카페 온기</a>
+    <nav>
+      <a href="#about">소개</a>
+      <a href="#menu">메뉴</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="cup">☕</div>
+      <h1>하루의 쉼표,<br>따뜻한 한 잔</h1>
+      <p>매일 아침 직접 로스팅한 원두로 정성껏 내립니다.</p>
+      <a href="#menu" class="btn">메뉴 보기</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title"><span>ABOUT</span><h2>카페 온기 이야기</h2></div>
+    <p class="about">
+      온기는 "사람 사이의 따뜻함"을 담고 싶어 시작한 작은 동네 카페입니다.
+      좋은 원두, 정직한 재료, 편안한 공간으로 바쁜 하루 속 잠깐의 여유를 선물합니다.
+    </p>
+  </section>
+
+  <section id="menu" class="menu">
+    <div class="section-title"><span>MENU</span><h2>시그니처 메뉴</h2></div>
+    <div class="menu-grid">
+      <div class="card">
+        <div class="icon">☕</div>
+        <h3>온기 블렌드 아메리카노</h3>
+        <p>고소하고 묵직한 하우스 블렌드</p>
+        <span class="price">4,500원</span>
+      </div>
+      <div class="card">
+        <div class="icon">🥛</div>
+        <h3>흑당 라떼</h3>
+        <p>직접 끓인 흑당 시럽과 부드러운 우유</p>
+        <span class="price">5,800원</span>
+      </div>
+      <div class="card">
+        <div class="icon">🍵</div>
+        <h3>유자 캐모마일</h3>
+        <p>상큼한 유자와 은은한 꽃차의 조화</p>
+        <span class="price">5,500원</span>
+      </div>
+      <div class="card">
+        <div class="icon">🥐</div>
+        <h3>버터 크루아상</h3>
+        <p>매일 아침 굽는 겹겹이 바삭한 빵</p>
+        <span class="price">3,800원</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="section-title"><span>VISIT</span><h2>오시는 길</h2></div>
+    <div class="visit-grid">
+      <div class="info">
+        <h3>📍 주소</h3>
+        <p>서울시 마포구 온기로 12, 1층</p>
+      </div>
+      <div class="info">
+        <h3>🕗 영업시간</h3>
+        <p>평일 08:00 – 21:00<br>주말 10:00 – 22:00</p>
+      </div>
+      <div class="info">
+        <h3>📞 문의</h3>
+        <p>02-000-0000</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 카페 온기. 따뜻한 하루 보내세요.
+  </footer>
+</body>
+</html>
